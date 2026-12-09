@@ -56,6 +56,8 @@ jobs:
       # This is required to establish related issues
       # after being created from the template repository.
       - name: Prepare issues
+        if: ${{ hashFiles('.github/files/SIDEBARCOMMIT') == '' }}
+        
         run: |
           echo "Make sure we are on step 0"
           if [ "$(cat .github/steps/-step.txt)" != 0 ]
@@ -73,6 +75,7 @@ jobs:
       # This is required to create a relevant history for docs/_sidebar.md
       # after being created from the template repository.
       - name: Prepare files history
+        if: ${{ hashFiles('.github/files/SIDEBARCOMMIT') == '' }}
         run: |
           echo "Make sure we are on step 0"
           if [ "$(cat .github/steps/-step.txt)" != 0 ]
